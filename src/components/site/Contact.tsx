@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Mail, MapPin, Linkedin, Send, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
 const Contact = () => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -162,16 +164,16 @@ const Contact = () => {
 
                 <div className="space-y-5">
                   <div className="space-y-2">
-                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50 px-2">Nome completo</label>
-                    <input type="text" name="name" value={formData.name} onChange={handleChange} required disabled={status === "loading"} className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:bg-white/10 focus:border-secondary-glow focus:outline-none transition-all disabled:opacity-50" placeholder="Seu nome ou empresa" />
+                    <label htmlFor="contact-name" className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70 px-2">Nome completo</label>
+                    <input id="contact-name" autoComplete="name" type="text" name="name" value={formData.name} onChange={handleChange} required disabled={status === "loading"} className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:bg-white/10 focus:border-secondary-glow focus:outline-none transition-all disabled:opacity-50" placeholder="Seu nome ou empresa" />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50 px-2">E-mail corporativo</label>
-                    <input type="email" name="email" value={formData.email} onChange={handleChange} required disabled={status === "loading"} className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:bg-white/10 focus:border-secondary-glow focus:outline-none transition-all disabled:opacity-50" placeholder="voce@empresa.com.br" />
+                    <label htmlFor="contact-email" className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70 px-2">E-mail corporativo</label>
+                    <input id="contact-email" autoComplete="email" type="email" name="email" value={formData.email} onChange={handleChange} required disabled={status === "loading"} className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:bg-white/10 focus:border-secondary-glow focus:outline-none transition-all disabled:opacity-50" placeholder="voce@empresa.com.br" />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50 px-2">Sua Mensagem</label>
-                    <textarea name="message" value={formData.message} onChange={handleChange} required disabled={status === "loading"} rows={4} className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:bg-white/10 focus:border-secondary-glow focus:outline-none transition-all resize-none disabled:opacity-50" placeholder="Descreva brevemente como podemos colaborar..." />
+                    <label htmlFor="contact-message" className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70 px-2">Sua Mensagem</label>
+                    <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} required disabled={status === "loading"} rows={4} className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:bg-white/10 focus:border-secondary-glow focus:outline-none transition-all resize-none disabled:opacity-50" placeholder="Descreva brevemente como podemos colaborar..." />
                   </div>
                 </div>
 
@@ -191,7 +193,7 @@ const Contact = () => {
 
                 <button 
                   type="submit" 
-                  disabled={status === "loading" || status === "success"}
+                  disabled={!ready || status === "loading" || status === "success"}
                   className="w-full flex items-center justify-center gap-3 px-10 py-5 rounded-full bg-secondary-glow text-primary font-bold text-lg shadow-glow hover:shadow-elegant transition-all hover:-translate-y-1 active:scale-95 disabled:opacity-70 disabled:hover:translate-y-0 disabled:cursor-not-allowed"
                 >
                   {status === "loading" ? (

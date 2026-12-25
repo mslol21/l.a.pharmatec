@@ -86,7 +86,7 @@ const OneHealth = () => {
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-radial from-secondary/5 via-transparent to-transparent opacity-60" />
             
             <div className="relative z-10 rounded-[4rem] overflow-hidden shadow-2xl border border-white/40 aspect-square group">
-              <img src="/onehealth.png" alt="Conceito One Health" className="w-full h-full object-cover" />
+              <img src="/onehealth.png" alt="Conceito One Health" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-tr from-primary/40 via-transparent to-transparent" />
             </div>
           </motion.div>

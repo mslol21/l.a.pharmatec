@@ -76,7 +76,7 @@ const Hero = () => {
             <div className="absolute -inset-4 bg-gradient-to-tr from-secondary/20 to-primary/20 blur-3xl rounded-[3rem] opacity-50" />
             
             <div className="relative z-10 rounded-[2.5rem] overflow-hidden border border-white/10 shadow-premium aspect-[4/5] sm:aspect-square lg:aspect-[4/5] xl:aspect-square group">
-              <img src="/hero.png" alt="L.A. Pharmatec Laboratório" className="w-full h-full object-cover" />
+              <img src="/hero.png" alt="Apresentação institucional da L.A. Pharmatec" decoding="async" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               
               {/* Floating Data Badge */}

@@ -114,7 +114,7 @@ const Navbar = () => {
                     ? "bg-white border border-border text-primary shadow-xs" 
                     : "bg-white/10 border border-white/10 text-white backdrop-blur-md"
               }`}
-              aria-label="Toggle Menu"
+              aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="menu-mobile"
             >
               {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -137,7 +137,7 @@ const Navbar = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -16, scale: 0.97 }}
                 transition={{ type: "spring", damping: 28, stiffness: 340 }}
-                className="lg:hidden glass mt-3 rounded-[2.5rem] shadow-deep overflow-hidden"
+                id="menu-mobile" className="lg:hidden glass mt-3 rounded-[2.5rem] shadow-deep overflow-hidden"
               >
                 <ul className="flex flex-col p-3 gap-1">
                   {links.map((l, i) => (
