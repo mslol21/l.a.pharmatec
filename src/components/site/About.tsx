@@ -54,7 +54,7 @@ const About = () => (
             className="relative w-full rounded-[3.5rem] overflow-hidden aspect-[4/3] lg:aspect-[16/10] group z-0"
             style={{ boxShadow: "var(--shadow-deep), 0 0 0 1px rgba(255,255,255,0.5)" }}
           >
-            <img src="/sobre.png" alt="Sobre a L.A. Pharmatec" className="w-full h-full object-cover" />
+            <img src="/sobre.png" alt="Sobre a L.A. Pharmatec" loading="lazy" decoding="async" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
           </div>
 

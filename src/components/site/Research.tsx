@@ -92,7 +92,7 @@ const Research = () => {
               </div>
 
               <div className="relative aspect-square lg:aspect-auto h-full min-h-[300px] rounded-[2rem] overflow-hidden border border-white/10 shadow-glow">
-                <img src="/p&d.png" alt="Pesquisa e Desenvolvimento" className="w-full h-full object-cover" />
+                <img src="/p&d.png" alt="Pesquisa e Desenvolvimento" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-secondary-glow flex items-center justify-center">
